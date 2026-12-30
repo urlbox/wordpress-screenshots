@@ -70,7 +70,7 @@ See <https://urlbox.com/docs/options> for default values
 
 = 1.6.3 =
 
-TODO(Arnold): changelog wording.
+Security fix: debug output is now admin-only and never shows your API secret or proxy credentials. If you used debug=true on a public page, rotate your API secret.
 
 = 1.6.2 =
 
