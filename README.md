@@ -76,7 +76,7 @@ See the plugin settings page for all possible options
 
 ### 1.6.3
 
-Security fix: debug output is now admin-only and never shows your API secret or proxy credentials. If you used debug=true on a public page, rotate your API secret.
+Security fix for the debug shortcode option.
 
 ### 1.6.2
 
