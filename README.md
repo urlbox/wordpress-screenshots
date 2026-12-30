@@ -74,6 +74,10 @@ See the plugin settings page for all possible options
 
 ## Changelog
 
+### 1.6.3
+
+TODO(Arnold): changelog wording.
+
 ### 1.6.2
 
 Update instances of .io to .com. This includes the generated URL made by the generateUrl() method.
