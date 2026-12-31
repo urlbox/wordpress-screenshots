@@ -13,7 +13,7 @@
  * Plugin Name: Urlbox Screenshots
  * Plugin URI:  https://urlbox.com
  * Description: Take screenshots of websites and display them on your wordpress site.
- * Version:     1.6.2
+ * Version:     1.6.3
  * Author:      Urlbox
  * Author URI:  https://github.com/urlbox-io/wordpress-screenshots
  * Text Domain: urlbox-screenshots
@@ -701,10 +701,14 @@ if (!class_exists('Urlbox')) {
 				return '<div>You need to set your api key and secret for urlbox plugin to work!</div>';
 			}
 
-			if (isset($urlboxOptions['debug']) and $urlboxOptions['debug'] == 'true') {
+			$show_debug = isset($urlboxOptions['debug']) && $urlboxOptions['debug'] == 'true' && current_user_can('manage_options');
+			if ($show_debug) {
 				$output .= '<div style="background: rgba(64, 66, 93, 0.7);border-radius:2px; padding: 2rem; font-size:10px; overflow-x: scroll; max-width: 500px; ">';
 				$output .= '<ul style="list-style:none;margin-left:0;">';
 				foreach ($urlboxOptions as $key => $option) {
+					if (in_array($key, array(self::KEY_API_SECRET, self::KEY_USERNAME, self::KEY_PASSWORD), true)) {
+						continue;
+					}
 					$output .= '<li><code>' . esc_html__($key) . '</code><code style="background: rgba(255,255,255,0.5); margin-left: 5px; color: black;">' . esc_html__($option) . '</code></li>';
 				}
 				$output .= '</ul>';
@@ -730,7 +734,7 @@ if (!class_exists('Urlbox')) {
 			}
 			$output .= "/>";
 			$output .= "</figure>";
-			if (isset($urlboxOptions['debug']) and $urlboxOptions['debug'] == 'true')
+			if ($show_debug)
 				$output .= "</figure>";
 			return $output;
 		}
